@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>A Little Surprise 🎁</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            overflow: hidden;
+            background: #02030a;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .screen {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+        }
+
+        /* BACKGROUND */
+
+        .stars-bg {
+            position: absolute;
+            inset: 0;
+
+            background-image:
+                radial-gradient(circle, white 1px, transparent 1.5px),
+                radial-gradient(circle, white 1px, transparent 1.5px),
+                radial-gradient(circle, white 1px, transparent 1.5px);
+
+            background-size:
+                110px 130px,
+                170px 190px,
+                230px 210px;
+
+            animation: moveStars 20s linear infinite;
+
+            opacity: 0.55;
+        }
+
+        @keyframes moveStars {
+
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-120px);
+            }
+
+        }
+
+        .content {
+            position: relative;
+            z-index: 5;
+
+            width: 90%;
+            max-width: 500px;
+        }
+
+
+        /* =========================
+           MYSTERY GIFT
+        ========================= */
+
+        #giftSection {
+            animation: appear 1.3s ease;
+        }
+
+        .gift {
+            font-size: 110px;
+
+            cursor: pointer;
+
+            display: inline-block;
+
+            animation:
+                floatGift 2s ease-in-out infinite,
+                glowGift 2s ease-in-out infinite;
+
+            transition: 0.3s;
+        }
+
+        .gift:active {
+            transform: scale(0.85);
+        }
+
+        @keyframes floatGift {
+
+            0%,100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+
+        }
+
+        @keyframes glowGift {
+
+            0%,100% {
+                filter: drop-shadow(0 0 5px rgba(255,255,255,0.2));
+            }
+
+            50% {
+                filter: drop-shadow(0 0 28px rgba(150,170,255,0.8));
+            }
+
+        }
+
+        @keyframes appear {
+
+            from {
+                opacity: 0;
+                transform: scale(0.7);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+        }
+
+        .smallText {
+            color: #aeb8df;
+
+            font-size: 15px;
+
+            margin-top: 10px;
+        }
+
+
+        /* =========================
+           CAKE
+        ========================= */
+
+        #cakeSection {
+            display: none;
+        }
+
+        .cakeArea {
+            animation: cakeAppear 1.2s ease;
+        }
+
+        @keyframes cakeAppear {
+
+            from {
+                opacity: 0;
+                transform: scale(0.5) translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+
+        }
+
+        .cake {
+            position: relative;
+
+            width: 230px;
+            height: 190px;
+
+            margin: 0 auto;
+        }
+
+        .cakeBase {
+
+            position: absolute;
+
+            bottom: 10px;
+            left: 25px;
+
+            width: 180px;
+            height: 90px;
+
+            background: #b76e91;
+
+            border-radius:
+                15px 15px 25px 25px;
+
+            box-shadow:
+                0 0 30px rgba(255,150,210,0.25);
+
+        }
+
+        .cakeTop {
+
+            position: absolute;
+
+            bottom: 78px;
+            left: 25px;
+
+            width: 180px;
+            height: 48px;
+
+            background: #ffd8e8;
+
+            border-radius: 50%;
+
+        }
+
+        .cream {
+
+            position: absolute;
+
+            bottom: 62px;
+            left: 45px;
+
+            width: 140px;
+            height: 38px;
+
+            background: #fff6fa;
+
+            border-radius: 50%;
+
+        }
+
+        .candle {
+
+            position: absolute;
+
+            bottom: 118px;
+            left: 107px;
+
+            width: 16px;
+            height: 48px;
+
+            background: #f4d35e;
+
+            border-radius: 5px;
+
+        }
+
+        .flame {
+
+            position: absolute;
+
+            bottom: 158px;
+            left: 100px;
+
+            font-size: 31px;
+
+            animation:
+                flameMove 0.5s ease-in-out infinite alternate;
+
+        }
+
+        @keyframes flameMove {
+
+            from {
+                transform: scale(0.85);
+            }
+
+            to {
+                transform: scale(1.15);
+            }
+
+        }
+
+
+        /* =========================
+           BUTTON
+        ========================= */
+
+        button {
+
+            padding: 13px 28px;
+
+            border-radius: 30px;
+
+            border: 1px solid #9aaeff;
+
+            background: rgba(8,12,30,0.7);
+
+            color: white;
+
+            font-size: 16px;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 0 15px rgba(145,168,255,0.25);
+
+            transition: 0.3s;
+
+        }
+
+        button:hover {
+
+            transform: scale(1.06);
+
+            box-shadow:
+                0 0 25px rgba(145,168,255,0.55);
+
+        }
+
+
+        /* =========================
+           BLOW EFFECT
+        ========================= */
+
+        .wind {
+
+            position: absolute;
+
+            left: 50%;
+            top: 35%;
+
+            font-size: 35px;
+
+            opacity: 0;
+
+            pointer-events: none;
+
+        }
+
+        .wind.active {
+
+            animation:
+                windMove 1s ease forwards;
+
+        }
+
+        @keyframes windMove {
+
+            0% {
+
+                opacity: 0;
+
+                transform:
+                    translateX(-50%)
+                    scale(0.5);
+
+            }
+
+            30% {
+
+                opacity: 1;
+
+            }
+
+            100% {
+
+                opacity: 0;
+
+                transform:
+                    translateX(150%)
+                    scale(1.5);
+
+            }
+
+        }
+
+
+        /* =========================
+           LOVE MESSAGE
+        ========================= */
+
+        #loveSection {
+
+            display: none;
+
+        }
+
+        .loveArea {
+
+            animation:
+                loveAppear 2s ease;
+
+        }
+
+        @keyframes loveAppear {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    scale(0.6);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    scale(1);
+
+            }
+
+        }
+
+        .heart {
+
+            font-size: 58px;
+
+            animation:
+                heartbeat 1.3s infinite;
+
+        }
+
+        @keyframes heartbeat {
+
+            0%,100% {
+
+                transform: scale(1);
+
+            }
+
+            50% {
+
+                transform: scale(1.18);
+
+            }
+
+        }
+
+        .loveText {
+
+            margin-top: 20px;
+
+            font-size: 27px;
+
+            line-height: 1.7;
+
+            color: #fff0f6;
+
+        }
+
+        .question {
+
+            margin-top: 28px;
+
+            font-size: 20px;
+
+            color: #d6ddff;
+
+        }
+
+        .yesButtons {
+
+            margin-top: 25px;
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 15px;
+
+        }
+
+
+        /* =========================
+           FINAL CONSTELLATION
+        ========================= */
+
+        #finalSection {
+
+            display: none;
+
+        }
+
+        .finalSky {
+
+            position: absolute;
+
+            inset: 0;
+
+            background: #02030a;
+
+            animation: finalSkyAppear 2s ease;
+
+        }
+
+        @keyframes finalSkyAppear {
+
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+
+        }
+
+        .finalStars {
+
+            position: absolute;
+
+            inset: 0;
+
+            background-image:
+                radial-gradient(circle, white 1px, transparent 1.5px),
+                radial-gradient(circle, white 1px, transparent 1.5px),
+                radial-gradient(circle, white 1px, transparent 1.5px);
+
+            background-size:
+                100px 130px,
+                170px 180px,
+                230px 210px;
+
+            opacity: 0;
+
+            animation:
+                starsAppear 4s ease forwards;
+
+        }
+
+        @keyframes starsAppear {
+
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 0.7;
+            }
+
+        }
+
+
+        /* HEART CONSTELLATION */
+
+        .heartConstellation {
+
+            position: absolute;
+
+            top: 50%;
+            left: 50%;
+
+            width: 270px;
+            height: 270px;
+
+            transform:
+                translate(-50%,-58%);
+
+        }
+
+        .constellationStar {
+
+            position: absolute;
+
+            width: 9px;
+            height: 9px;
+
+            border-radius: 50%;
+
+            background: white;
+
+            box-shadow:
+                0 0 10px white,
+                0 0 25px #9db3ff;
+
+            opacity: 0;
+
+            animation:
+                constellationAppear
+                0.8s ease forwards,
+                starPulse
+                2s ease-in-out infinite alternate;
+
+        }
+
+        @keyframes constellationAppear {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    scale(0);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    scale(1);
+
+            }
+
+        }
+
+        @keyframes starPulse {
+
+            from {
+
+                box-shadow:
+                    0 0 7px white,
+                    0 0 15px #9db3ff;
+
+            }
+
+            to {
+
+                box-shadow:
+                    0 0 14px white,
+                    0 0 32px #9db3ff;
+
+            }
+
+        }
+
+        .cs1 {
+            left: 50%;
+            top: 8%;
+            animation-delay: 0.4s;
+        }
+
+        .cs2 {
+            left: 30%;
+            top: 20%;
+            animation-delay: 0.7s;
+        }
+
+        .cs3 {
+            left: 70%;
+            top: 20%;
+            animation-delay: 1s;
+        }
+
+        .cs4 {
+            left: 18%;
+            top: 35%;
+            animation-delay: 1.3s;
+        }
+
+        .cs5 {
+            left: 82%;
+            top: 35%;
+            animation-delay: 1.6s;
+        }
+
+        .cs6 {
+            left: 28%;
+            top: 52%;
+            animation-delay: 1.9s;
+        }
+
+        .cs7 {
+            left: 72%;
+            top: 52%;
+            animation-delay: 2.2s;
+        }
+
+        .cs8 {
+            left: 38%;
+            top: 68%;
+            animation-delay: 2.5s;
+        }
+
+        .cs9 {
+            left: 62%;
+            top: 68%;
+            animation-delay: 2.8s;
+        }
+
+        .cs10 {
+            left: 50%;
+            top: 84%;
+            animation-delay: 3.1s;
+        }
+
+
+        /* FINAL MESSAGE */
+
+        .finalMessage {
+
+            position: absolute;
+
+            bottom: 9%;
+
+            left: 50%;
+
+            width: 90%;
+
+            max-width: 500px;
+
+            transform:
+                translateX(-50%)
+                translateY(20px);
+
+            opacity: 0;
+
+            animation:
+                finalMessageAppear
+                2s ease forwards;
+
+            animation-delay: 4s;
+
+            text-align: center;
+
+        }
+
+        @keyframes finalMessageAppear {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateX(-50%)
+                    translateY(20px);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateX(-50%)
+                    translateY(0);
+
+            }
+
+        }
+
+        .finalMessage p {
+
+            margin: 0;
+
+            font-size: 22px;
+
+            line-height: 1.7;
+
+            color: #f5f2df;
+
+            text-shadow:
+                0 0 15px rgba(255,255,255,0.25);
+
+        }
+
+        .earth {
+
+            display: inline-block;
+
+            margin-top: 12px;
+
+            font-size: 38px;
+
+            animation:
+                earthFloat
+                2.5s ease-in-out infinite;
+
+        }
+
+        @keyframes earthFloat {
+
+            0%,100% {
+
+                transform:
+                    translateY(0);
+
+            }
+
+            50% {
+
+                transform:
+                    translateY(-8px);
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="screen">
+
+
+    <div class="stars-bg"></div>
+
+
+    <div class="content">
+
+
+        <!-- =====================
+             MYSTERY GIFT
+        ====================== -->
+
+        <div id="giftSection">
+
+            <div
+                class="gift"
+                onclick="openGift()">
+
+                🎁
+
+            </div>
+
+
+            <h2>
+                A little mystery for you 👀
+            </h2>
+
+
+            <div class="smallText">
+
+                Tap the gift to open it ✨
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =====================
+             CAKE
+        ====================== -->
+
+        <div id="cakeSection">
+
+            <div class="cakeArea">
+
+
+                <div class="cake">
+
+                    <div class="cakeBase"></div>
+
+                    <div class="cakeTop"></div>
+
+                    <div class="cream"></div>
+
+                    <div class="candle"></div>
+
+                    <div
+                        class="flame"
+                        id="flame">
+
+                        🔥
+
+                    </div>
+
+                </div>
+
+
+                <h2>
+                    Make a wish 🎂
+                </h2>
+
+
+                <button onclick="blowCandle()">
+
+                    Blow 🕯️
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- WIND -->
+
+        <div
+            class="wind"
+            id="wind">
+
+            💨💨💨
+
+        </div>
+
+
+
+        <!-- =====================
+             LOVE MESSAGE
+        ====================== -->
+
+        <div id="loveSection">
+
+            <div class="loveArea">
+
+
+                <div class="heart">
+
+                    ❤️
+
+                </div>
+
+
+                <div class="loveText">
+
+                    I lawa you Ak
+                    soooooooooo much
+                    👐🏻👐🏻♾️🤞🏻
+
+                </div>
+
+
+                <div class="question">
+
+                    You love me too, right? 🤗
+
+                </div>
+
+
+                <div class="yesButtons">
+
+
+                    <button onclick="openFinal()">
+
+                        YES ❤️
+
+                    </button>
+
+
+                    <button onclick="openFinal()">
+
+                        YES 🤗
+
+                    </button>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================
+         FINAL CONSTELLATION
+    ====================== -->
+
+    <div
+        id="finalSection"
+        class="finalSky">
+
+
+        <div class="finalStars"></div>
+
+
+        <div class="heartConstellation">
+
+
+            <div
+                class="constellationStar cs1">
+            </div>
+
+
+            <div
+                class="constellationStar cs2">
+            </div>
+
+
+            <div
+                class="constellationStar cs3">
+            </div>
+
+
+            <div
+                class="constellationStar cs4">
+            </div>
+
+
+            <div
+                class="constellationStar cs5">
+            </div>
+
+
+            <div
+                class="constellationStar cs6">
+            </div>
+
+
+            <div
+                class="constellationStar cs7">
+            </div>
+
+
+            <div
+                class="constellationStar cs8">
+            </div>
+
+
+            <div
+                class="constellationStar cs9">
+            </div>
+
+
+            <div
+                class="constellationStar cs10">
+            </div>
+
+
+        </div>
+
+
+        <div class="finalMessage">
+
+            <p>
+
+                A little piece of my world,
+                made just for my whole world 🌎 (you).
+
+            </p>
+
+
+            <div class="earth">
+
+                🌎
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+<script>
+
+
+    /* OPEN GIFT */
+
+    function openGift() {
+
+        document
+            .getElementById("giftSection")
+            .style.display = "none";
+
+
+        document
+            .getElementById("cakeSection")
+            .style.display = "block";
+
+    }
+
+
+
+    /* BLOW CANDLE */
+
+    function blowCandle() {
+
+
+        document
+            .getElementById("flame")
+            .innerHTML = "💨";
+
+
+        document
+            .getElementById("wind")
+            .classList.add("active");
+
+
+        setTimeout(function() {
+
+
+            document
+                .getElementById("cakeSection")
+                .style.display = "none";
+
+
+            document
+                .getElementById("loveSection")
+                .style.display = "block";
+
+
+        }, 1200);
+
+    }
+
+
+
+    /* YES BUTTONS */
+
+    function openFinal() {
+
+
+        document
+            .getElementById("loveSection")
+            .style.display = "none";
+
+
+        document
+            .getElementById("finalSection")
+            .style.display = "block";
+
+    }
+
+
+</script>
+
+
+</body>
+
+</html>

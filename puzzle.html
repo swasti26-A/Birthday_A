@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>First Memory 🌙</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #050816;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .container {
+            padding: 30px;
+            max-width: 500px;
+        }
+
+        .emoji {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 25px;
+            font-weight: normal;
+            line-height: 1.6;
+        }
+
+        .option {
+            display: block;
+            width: 85%;
+            margin: 12px auto;
+            padding: 14px;
+            background: transparent;
+            border: 1px solid #8fa8ff;
+            border-radius: 25px;
+            color: white;
+            font-size: 16px;
+        }
+
+        .option:active {
+            background: #182044;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="emoji">🍀☺️</div>
+
+        <h1>
+            Let's see ke apko ydd hai ke nhi
+            ke hmlog relationship main kb aaye the
+        </h1>
+
+        <button class="option" onclick="checkAnswer('wrong')">
+            03/12/2022
+        </button>
+
+        <button class="option" onclick="checkAnswer('correct')">
+            03/12/2023
+        </button>
+
+        <button class="option" onclick="checkAnswer('wrong')">
+            03/01/2024
+        </button>
+
+        <button class="option" onclick="checkAnswer('wrong')">
+            12/03/2023
+        </button>
+
+    </div>
+
+    <script>
+    function checkAnswer(answer) {
+
+        if (answer === "correct") {
+            alert("bilkul shi apko ydd hai 🫀☺️");
+            window.location.href = "message.html";
+        } else {
+            alert("aacha ji 🤨 chlo waps socho");
+        }
+
+    }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>A Little Universe 🌙</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            overflow: hidden;
+            background: #02040d;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .sky {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .stars {
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(circle, white 1px, transparent 1.5px),
+                radial-gradient(circle, white 1px, transparent 1.5px),
+                radial-gradient(circle, white 1px, transparent 1.5px);
+            background-size: 110px 130px, 170px 190px, 230px 210px;
+            background-position: 20px 30px, 80px 100px, 150px 50px;
+            animation: moveStars 18s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes moveStars {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-130px);
+            }
+        }
+
+        .moon {
+            position: absolute;
+            top: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            background: #f4f1d8;
+            box-shadow:
+                0 0 25px rgba(244, 241, 216, 0.6),
+                0 0 70px rgba(150, 170, 255, 0.25);
+            animation: moonAppear 2s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes moonAppear {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) scale(0.5);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(-50%) scale(1);
+            }
+        }
+
+        .content {
+            position: absolute;
+            left: 50%;
+            bottom: 15%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            animation: textAppear 3s ease forwards;
+            animation-delay: 1.5s;
+            opacity: 0;
+        }
+
+        @keyframes textAppear {
+            from {
+                opacity: 0;
+                transform: translate(-50%, 20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: normal;
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: #bfc8e8;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .glow {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 13px 25px;
+            border: 1px solid #91a8ff;
+            border-radius: 30px;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 0 12px rgba(145, 168, 255, 0.25);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 10px rgba(145, 168, 255, 0.2);
+            }
+
+            50% {
+                box-shadow: 0 0 25px rgba(145, 168, 255, 0.55);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sky">
+
+        <div class="stars"></div>
+
+        <div class="moon"></div>
+
+        <div class="content">
+
+            <h1>🌙</h1>
+
+            <p>
+                aage dekhne se phle password use Krna prega
+                or wo password apki smile hai 🙈
+            </p>
+
+            <a href="stars.html" class="glow">Now Next →</a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

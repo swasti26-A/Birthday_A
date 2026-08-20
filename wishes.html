@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Birthday Wishes 🎈</title>
+
+    <style>
+       .backButton {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    padding: 11px 22px;
+
+    border: 1px solid rgba(180, 195, 255, 0.6);
+    border-radius: 25px;
+
+    background: rgba(5, 8, 25, 0.75);
+    color: white;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    z-index: 100;
+
+    box-shadow: 0 0 15px rgba(150, 170, 255, 0.25);
+
+    transition: 0.3s;
+}
+
+.backButton:hover {
+    transform: translateX(-50%) scale(1.05);
+    box-shadow: 0 0 25px rgba(150, 170, 255, 0.5);
+} * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            overflow: hidden;
+            background: #02040d;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .sky {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .stars {
+            position: absolute;
+            inset: 0;
+
+            background-image:
+                radial-gradient(circle, white 1px, transparent 1.5px),
+                radial-gradient(circle, white 1px, transparent 1.5px);
+
+            background-size: 130px 150px, 200px 190px;
+
+            animation: starsMove 18s linear infinite;
+
+            opacity: 0.55;
+        }
+
+        @keyframes starsMove {
+
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-120px);
+            }
+
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+
+            min-height: 100vh;
+
+            display: flex;
+            flex-direction: column;
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 25px;
+
+            text-align: center;
+        }
+
+        .title {
+            font-size: 28px;
+            font-weight: normal;
+
+            margin-bottom: 35px;
+        }
+
+        .balloons {
+            position: absolute;
+            inset: 0;
+
+            pointer-events: none;
+
+            overflow: hidden;
+        }
+
+        .balloon {
+            position: absolute;
+
+            bottom: -120px;
+
+            font-size: 55px;
+
+            animation: floatUp 8s linear infinite;
+
+            opacity: 0.8;
+        }
+
+        .balloon:nth-child(1) {
+            left: 8%;
+            animation-delay: 0s;
+        }
+
+        .balloon:nth-child(2) {
+            left: 30%;
+            animation-delay: 2s;
+        }
+
+        .balloon:nth-child(3) {
+            left: 55%;
+            animation-delay: 4s;
+        }
+
+        .balloon:nth-child(4) {
+            left: 78%;
+            animation-delay: 1s;
+        }
+
+        @keyframes floatUp {
+
+            from {
+                transform: translateY(0) rotate(-5deg);
+            }
+
+            to {
+                transform: translateY(-120vh) rotate(8deg);
+            }
+
+        }
+
+        .card {
+            width: 90%;
+            max-width: 500px;
+
+            min-height: 240px;
+
+            padding: 30px 25px;
+
+            border-radius: 25px;
+
+            border: 1px solid rgba(145, 168, 255, 0.4);
+
+            background: rgba(5, 8, 22, 0.78);
+
+            backdrop-filter: blur(8px);
+
+            box-shadow:
+                0 0 35px rgba(100, 120, 255, 0.12);
+
+            display: flex;
+            flex-direction: column;
+
+            justify-content: center;
+            align-items: center;
+
+            animation: cardAppear 1.2s ease;
+        }
+
+        @keyframes cardAppear {
+
+            from {
+                opacity: 0;
+                transform: scale(0.85);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+        }
+
+        .wish-number {
+            font-size: 14px;
+
+            color: #8793bd;
+
+            margin-bottom: 18px;
+        }
+
+        .wish {
+            font-size: 18px;
+
+            line-height: 1.8;
+
+            color: #f4f1d8;
+        }
+
+        .next {
+            margin-top: 28px;
+
+            padding: 12px 24px;
+
+            border-radius: 25px;
+
+            border: 1px solid #8fa8ff;
+
+            background: transparent;
+
+            color: white;
+
+            font-size: 15px;
+
+            cursor: pointer;
+        }
+
+        .next:active {
+            transform: scale(0.96);
+        }
+
+        .finished {
+            display: none;
+
+            margin-top: 20px;
+
+            color: #bfc8e8;
+
+            font-size: 14px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="sky">
+
+        <div class="stars"></div>
+
+        <div class="balloons">
+
+            <div class="balloon">🎈</div>
+
+            <div class="balloon">🎈</div>
+
+            <div class="balloon">🎈</div>
+
+            <div class="balloon">🎈</div>
+
+        </div>
+
+
+        <div class="content">
+
+            <div class="title">
+                🎂 A few wishes for you
+            </div>
+
+
+            <div class="card">
+
+                <div class="wish-number" id="wishNumber">
+                    Wish 1 of 3
+                </div>
+
+
+                <div class="wish" id="wishText">
+
+                    Apko duniya ke hr khusi mile
+                    kyunki aap wo sb deserve krte ho🤞🏻
+
+                </div>
+
+
+                <button
+                    class="next"
+                    id="nextButton"
+                    onclick="nextWish()">
+
+                    Ek aur ✨
+
+                </button>
+
+
+                <div
+                    class="finished"
+                    id="finished">
+
+                    Bas itni si wishes nahi hain...
+                    abhi aur bhi hai. 🍀
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        let currentWish = 1;
+
+
+        function nextWish() {
+
+
+            if (currentWish === 1) {
+
+                document.getElementById("wishNumber").innerHTML =
+                    "Wish 2 of 3";
+
+
+                document.getElementById("wishText").innerHTML =
+                    "Aap wo sb achive kro jo aap Krna chahte ho smartwork kro or thora sa hardwork kro or hmesha ye ydd rkhna ke mai apke sath hun hr condition main .♾️";
+
+
+                currentWish = 2;
+
+            }
+
+
+            else if (currentWish === 2) {
+
+                document.getElementById("wishNumber").innerHTML =
+                    "Wish 3 of 3";
+
+
+                document.getElementById("wishText").innerHTML =
+                    "Dher sara travel kro or apni life enjoy kro 🍀 or apki life main hmesha peace ho 🕊️ meri prayers apke sath rhengi hamesha 🤞🏻♾️";
+
+
+                currentWish = 3;
+
+            }
+
+
+            else {
+
+                document.getElementById("wishNumber").innerHTML =
+                    "All three wishes ✨";
+
+
+                document.getElementById("wishText").innerHTML =
+                    "Aur ye wishes hamesha yaad rakhna. 🍀♾️";
+
+
+                document.getElementById("nextButton").style.display =
+                    "none";
+
+
+                document.getElementById("finished").style.display =
+                    "block";
+
+            }
+
+        }
+function goBackToStars() {
+    window.location.href = "stars.html";
+}
+    </script>
+<button class="backButton" onclick="goBackToStars()">
+    ← Back to Stars ⭐
+</button>
+</body>
+</html>

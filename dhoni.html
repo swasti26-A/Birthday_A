@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Birthday Cricket Surprise 🏏</title>
+
+    <style>
+
+
+    to {
+        transform: scale(1.05);
+    }
+}
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            overflow: hidden;
+            background: #02040d;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .stadium {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            background:
+                radial-gradient(circle at 50% 25%,
+                    rgba(255,255,255,0.15),
+                    transparent 35%),
+                linear-gradient(
+                    to bottom,
+                    #030712 0%,
+                    #07152b 55%,
+                    #02040d 100%
+                );
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lights {
+            position: absolute;
+            top: 10%;
+            width: 100%;
+            text-align: center;
+            font-size: 22px;
+            letter-spacing: 25px;
+            opacity: 0;
+            animation: lightsAppear 2s ease forwards;
+        }
+
+        @keyframes lightsAppear {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 0.8;
+            }
+        }
+
+        .cricket {
+            position: absolute;
+            top: 38%;
+            left: -80px;
+            font-size: 55px;
+            animation: ballMove 2.5s ease forwards;
+        }
+
+        @keyframes ballMove {
+            0% {
+                left: -80px;
+                transform: rotate(0deg);
+            }
+
+            70% {
+                left: 52%;
+                transform: rotate(500deg);
+            }
+
+            100% {
+                left: 52%;
+                transform: rotate(720deg) scale(0);
+            }
+        }
+
+        .card {
+            position: relative;
+            z-index: 3;
+            width: 90%;
+            max-width: 500px;
+            padding: 35px 25px;
+            text-align: center;
+            border: 1px solid rgba(145,168,255,0.45);
+            border-radius: 25px;
+            background: rgba(5,8,22,0.75);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 0 35px rgba(80,110,255,0.15);
+            opacity: 0;
+            transform: scale(0.7);
+            animation: cardAppear 1.5s ease forwards;
+            animation-delay: 2.3s;
+        }
+
+        @keyframes cardAppear {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .bat {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: normal;
+            line-height: 1.5;
+        }
+
+        .wish {
+            font-size: 20px;
+            line-height: 1.6;
+            color: #f4f1d8;
+            margin-top: 20px;
+        }
+
+        .confetti {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .confetti span {
+            position: absolute;
+            top: -20px;
+            font-size: 22px;
+            animation: fall 4s linear infinite;
+        }
+
+        .confetti span:nth-child(1) {
+            left: 10%;
+            animation-delay: 2.5s;
+        }
+
+        .confetti span:nth-child(2) {
+            left: 25%;
+            animation-delay: 3s;
+        }
+
+        .confetti span:nth-child(3) {
+            left: 45%;
+            animation-delay: 2.7s;
+        }
+
+        .confetti span:nth-child(4) {
+            left: 65%;
+            animation-delay: 3.3s;
+        }
+
+        .confetti span:nth-child(5) {
+            left: 85%;
+            animation-delay: 2.8s;
+        }
+
+        @keyframes fall {
+            from {
+                transform: translateY(-30px) rotate(0deg);
+            }
+
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 11px 22px;
+            border: 1px solid #8fa8ff;
+            border-radius: 25px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="stadium">
+
+        <div class="lights">
+            ✦ ✦ ✦ ✦ ✦
+        </div>
+
+        <div class="jersey">
+    <div class="jersey-collar"></div>
+    <div class="jersey-text">CAPTAIN</div>
+    <div class="jersey-number">7</div>
+        </div>
+          
+  
+
+        <div class="card">
+
+            <div class="bat">🏏</div>
+
+            <h1>
+              May u live your dream life..ahed 
+              go to different countries, meet
+              to ur favourite player,buy your dream bike,
+              ride your favourite car 
+              and do whatever you ones dreamed of. 
+            </h1>
+
+            <div class="wish">
+                Wishing you a very happy birthday Mr AK 
+            </div>
+
+            <a href="stars.html" class="back">
+                Back to the stars ⭐
+            </a>
+
+        </div>
+
+        <div class="confetti">
+            <span>✨</span>
+            <span>⭐</span>
+            <span>✨</span>
+            <span>⭐</span>
+            <span>✨</span>
+        </div>
+
+    </div>
+
+</body>
+</html>
